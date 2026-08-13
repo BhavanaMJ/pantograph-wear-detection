@@ -1,0 +1,5 @@
+log_level: INFO
+
+save_logs: true
+
+log_directory: outputs/logs

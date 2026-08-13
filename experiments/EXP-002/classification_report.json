@@ -1,0 +1,39 @@
+{
+    "excess_wear": {
+        "precision": 0.8888888888888888,
+        "recall": 0.6153846153846154,
+        "f1-score": 0.7272727272727273,
+        "support": 13.0
+    },
+    "groove_wear": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1-score": 0.8888888888888888,
+        "support": 12.0
+    },
+    "low_wear": {
+        "precision": 0.5,
+        "recall": 0.2727272727272727,
+        "f1-score": 0.35294117647058826,
+        "support": 11.0
+    },
+    "solid": {
+        "precision": 0.5384615384615384,
+        "recall": 1.0,
+        "f1-score": 0.7,
+        "support": 7.0
+    },
+    "accuracy": 0.6976744186046512,
+    "macro avg": {
+        "precision": 0.6818376068376069,
+        "recall": 0.7220279720279721,
+        "f1-score": 0.6672756981580511,
+        "support": 43.0
+    },
+    "weighted avg": {
+        "precision": 0.7075531703438681,
+        "recall": 0.6976744186046512,
+        "f1-score": 0.6721759316834556,
+        "support": 43.0
+    }
+}

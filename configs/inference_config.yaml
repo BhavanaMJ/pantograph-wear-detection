@@ -1,0 +1,9 @@
+weights: models/best.pt
+
+confidence: 0.5
+
+iou: 0.45
+
+device: auto
+
+save: true

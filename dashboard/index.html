@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantograph Wear Detection System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Title Bar -->
+        <header class="top-bar">
+            <div class="window-title">Pantograph Wear Detection System</div>
+            <div class="window-controls">
+                <i class="fa-solid fa-minus"></i>
+                <i class="fa-regular fa-square"></i>
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Left Sidebar (Classification) -->
+            <aside class="sidebar-left">
+                <div class="sidebar-header">
+                    <h2>Classification Result</h2>
+                </div>
+                <div class="detections-list">
+                    <div style="padding: 12px; color: #a0a0a0;">Please upload an image to classify wear.</div>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <button class="btn btn-primary btn-upload" id="upload-btn">
+                        <i class="fa-solid fa-upload"></i> Upload Image / Video
+                    </button>
+                    <input type="file" id="file-upload" style="display: none;" accept="image/*,video/*">
+                    <div class="file-types">JPG, PNG, MP4, AVI</div>
+                </div>
+                
+                <div class="status-bar-left">
+                    <span class="status-dot"></span> Model Loaded Successfully
+                </div>
+            </aside>
+
+            <!-- Center View (Image + Carousel) -->
+            <main class="center-view">
+                <div class="viewer-toolbar">
+                    <div class="toolbar-icons">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        <i class="fa-solid fa-magnifying-glass-minus"></i>
+                        <i class="fa-solid fa-expand"></i>
+                        <span class="separator"></span>
+                        <i class="fa-regular fa-sun"></i>
+                        <span class="zoom-level">100% <i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                </div>
+                
+                <div class="image-viewer" id="image-viewer">
+                    <img id="main-image" src="" alt="Pantograph">
+                    <!-- Bounding boxes will be injected here via JS -->
+                </div>
+                
+                <div class="thumbnail-carousel">
+                    <i class="fa-solid fa-chevron-left nav-arrow"></i>
+                    <div class="thumbnails-container" id="thumbnails-container">
+                        <!-- Thumbnails injected via JS -->
+                    </div>
+                    <i class="fa-solid fa-chevron-right nav-arrow"></i>
+                </div>
+            </main>
+
+            <!-- Right Sidebar (Details) -->
+            <aside class="sidebar-right">
+                <div class="sidebar-header">
+                    <h2>Detection Details</h2>
+                </div>
+                
+                <div class="details-content">
+                    <div class="detail-group">
+                        <label>Image Name</label>
+                        <div class="detail-val" id="detail-name">pantograph_wear_001.jpg</div>
+                    </div>
+                    <div class="detail-group">
+                        <label>Image Resolution</label>
+                        <div class="detail-val" id="detail-res">1920 x 1205</div>
+                    </div>
+                    <div class="detail-group">
+                        <label>Detection Count</label>
+                        <div class="detail-val" id="detail-count">5</div>
+                    </div>
+                    <div class="detail-group">
+                        <label>Processed On</label>
+                        <div class="detail-val" id="detail-date">Live Session</div>
+                    </div>
+                    <div class="detail-group">
+                        <label>Model Architecture</label>
+                        <div class="detail-val">EfficientNet-B3 (PyTorch)</div>
+                    </div>
+                    <div class="detail-group">
+                        <label>Task Type</label>
+                        <div class="detail-val">Image Classification</div>
+                    </div>
+                    <div class="detail-group">
+                        <label>Preprocessing</label>
+                        <div class="detail-val">Standard (No Sobel)</div>
+                    </div>
+                    
+                    <div class="legend-box">
+                        <h3>Legend</h3>
+                        <div class="legend-item">
+                            <span class="dot dot-severe"></span> Severe Wear
+                        </div>
+                        <div class="legend-item">
+                            <span class="dot dot-moderate"></span> Moderate Wear
+                        </div>
+                        <div class="legend-item">
+                            <span class="dot dot-healthy"></span> Healthy
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <button class="btn btn-primary btn-export">
+                        <i class="fa-solid fa-download"></i> Export Results
+                    </button>
+                    <button class="btn btn-secondary btn-folder">
+                        <i class="fa-regular fa-folder-open"></i> Run Inference on Folder
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Bottom Status Bar -->
+        <footer class="bottom-status">
+            <div class="status-right">
+                <span>Total Images Processed: 236</span>
+                <span class="status-separator"></span>
+                <span>Inference Time: 0.045s</span>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

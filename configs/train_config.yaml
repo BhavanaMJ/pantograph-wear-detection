@@ -1,0 +1,6 @@
+model: yolov8n.pt
+epochs: 150
+batch: 2
+imgsz: 320
+workers: 0
+dataset_yaml: datasets/realistic_panto/dataset.yaml

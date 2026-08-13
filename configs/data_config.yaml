@@ -1,0 +1,19 @@
+dataset_path: datasets/pantograph
+
+train: images/train
+
+val: images/val
+
+test: images/test
+
+classes:
+
+- Healthy
+
+- Moderate_Wear
+
+- Severe_Wear
+
+- Broken
+
+- Arc_Damaged

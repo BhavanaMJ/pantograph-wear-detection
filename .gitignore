@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+ENV/
+
+# PyTorch & YOLO
+*.pt
+!runs/detect/outputs/pantograph_training/weights/best.pt
+*.pth
+!experiments/EXP-003/best_model.pth
+
+# Datasets and Scratch files
+datasets/
+scratch/
+logs/
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
