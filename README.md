@@ -1,68 +1,103 @@
 # Pantograph Wear Detection System
 
-A Two-Stage Deep Learning architecture for detecting railway pantographs and classifying the severity of carbon strip wear.
-
-This project uses:
-1. **YOLOv8** (Stage 1) - To accurately localize and draw a bounding box around the pantograph structure in a full railway image.
-2. **EfficientNet-B3** (Stage 2) - To classify the specific wear condition of the cropped pantograph as *Healthy*, *Moderate Wear*, or *Severe Wear*.
-
-## Features
-* **Two-Stage Inference Pipeline:** Filters out background noise by explicitly detecting the pantograph before assessing damage.
-* **Video Inference:** Supports analyzing `.mp4` and `.avi` video feeds (samples frames at 1 FPS and aggregates health status).
-* **Interactive UI Dashboard:** A beautiful, responsive frontend to upload images/videos and visualize the localized bounding boxes and severity classifications.
-
-## 🚀 Setup & Installation (For Demo)
-
-### Prerequisites
-* Python 3.10+
-* Git
-
-### Step 1: Clone the Repository
-```bash
-git clone https://github.com/BhavanaMJ/pantograph-wear-detection.git
-cd pantograph-wear-detection
-```
-
-### Step 2: Set up a Virtual Environment
-```bash
-# Windows
-python -m venv .venv
-.venv\Scripts\activate
-
-# Mac/Linux
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### Step 3: Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### Step 4: Run the Backend API
-The UI communicates with a local Python Flask backend that runs the PyTorch models.
-```bash
-# Make sure your virtual environment is activated
-# Set the PYTHONPATH to the root directory
-$env:PYTHONPATH="."  # (On Windows PowerShell)
-export PYTHONPATH="." # (On Mac/Linux)
-
-python src/api/app.py
-```
-*You should see `Starting Pantograph Backend API on port 5000...`*
-
-### Step 5: Open the UI Dashboard
-1. Navigate to the `dashboard/` folder in your file explorer.
-2. Double click **`index.html`** to open it in your web browser (Chrome, Edge, Safari).
-3. The UI is now fully operational!
+A two-stage computer vision pipeline for detecting railway pantographs and classifying carbon strip wear severity using **YOLOv8** (localization) and **EfficientNet-B3** (wear classification), served through a **Flask** API and an interactive web dashboard.
 
 ---
 
-## 📸 How to give the Demo
+## Problem Statement
 
-We have curated two specific folders containing perfect examples for the demo:
+Manual inspection of railway pantograph carbon strips is slow and error-prone, while single-stage image classifiers struggle with cluttered railway backgrounds. Separating **object localization** from **fine-grained wear classification** isolates the pantograph region before evaluating strip condition.
 
-1. **`full_image_samples/`**: Use these images to demonstrate the **Two-Stage Pipeline**. These are wide-angle shots of trains. When uploaded, the system will draw a bounding box around the pantograph on the roof, and attach a severity label to the box.
-2. **`sample_images/`**: Use these images to demonstrate pure classification accuracy. These are 12 pre-cropped images covering all 4 conditions with 96%+ confidence.
+---
 
-*For talking points and script, please refer to the `demo_guide.md` file!*
+## System Architecture
+
+```mermaid
+flowchart LR
+    Input["Image / Video Input (.mp4, .avi)"] --> Stage1["Stage 1: YOLOv8 Detector (src/detection/)"]
+    Stage1 --> Crop["Bounding Box Crop"]
+    Crop --> Stage2["Stage 2: EfficientNet-B3 Classifier (src/classification/)"]
+    Stage2 --> Out["Severity Output: Healthy / Moderate Wear / Severe Wear"]
+    Out --> API["Flask API: /predict & /predict_video"]
+    API --> UI["Interactive Dashboard (dashboard/)"]
+```
+
+---
+
+## Verified Key Features
+
+- **Two-Stage Inference Pipeline (`src/api/inference.py`):** Detects the pantograph bounding box first, then classifies wear severity on the cropped region.
+- **Video Inference (`src/api/video_inference.py`):** Processes `.mp4` and `.avi` video feeds by sampling frames (1 FPS) and aggregating wear status.
+- **Data & Preprocessing Toolkit (`src/preprocessing/`):** Modular scripts for frame extraction, resizing, deduplication, Sobel edge inspection, dataset splitting, and augmentation.
+- **Model Training & Evaluation (`src/training/`, `src/evaluation/`):** Training pipelines for EfficientNet (`src/models/efficientnet.py`), MobileNet (`src/models/mobilenet.py`), and YOLOv8 (`src/detection/train.py`, `evaluate.py`).
+- **Interactive Dashboard (`dashboard/`):** Frontend UI for uploading images/videos and visualizing localized bounding boxes and predictions.
+
+---
+
+## Technology Stack
+
+- **Deep Learning & Vision:** PyTorch, Ultralytics YOLOv8, EfficientNet-B3, OpenCV, Albumentations
+- **Backend & Serving:** Python 3.10+, Flask
+- **Frontend Dashboard:** HTML, CSS, Vanilla JavaScript
+- **Testing:** `tests/test_utils.py`, `test_api.py`, `test_infer.py`, `test_yolo.py`
+
+---
+
+## Project Structure
+
+```text
+pantograph-wear-detection/
+├── src/
+│   ├── api/              # Flask app (app.py), image & video inference
+│   ├── classification/   # Stage 2 wear classifier
+│   ├── detection/        # Stage 1 YOLOv8 training, evaluation, prediction
+│   ├── evaluation/       # Evaluation metrics utilities
+│   ├── models/           # EfficientNet and MobileNet definitions
+│   ├── preprocessing/    # Frame extraction, augmentation, dataset checks
+│   ├── training/         # Classifier training scripts
+│   └── utils/            # Config, logging, device, seed, file management
+├── dashboard/            # Web UI and sample images
+├── configs/              # Pipeline configuration files
+├── tests/                # Unit and inference tests
+├── demo_guide.md         # Walkthrough and sample usage notes
+├── main.py               # Entrypoint
+└── requirements.txt      # Python dependencies
+```
+
+---
+
+## Setup & Installation
+
+```bash
+git clone https://github.com/BhavanaMJ/pantograph-wear-detection.git
+cd pantograph-wear-detection
+
+python3 -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+
+pip install -r requirements.txt
+```
+
+### Run Backend & Dashboard
+```bash
+python main.py
+```
+For local demo walkthroughs and sample image usage (`sample_images/`, `full_image_samples/`), see [demo_guide.md](demo_guide.md).
+
+---
+
+## API Endpoints (`src/api/app.py`)
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/predict` | Runs two-stage pantograph detection and wear classification on an uploaded image. |
+| `POST` | `/predict_video` | Samples uploaded video frames and returns aggregated wear predictions. |
+
+---
+
+## Known Limitations
+
+- Requires local model weights to be present in the configured paths for inference.
+- Video inference processes sampled frames sequentially and is intended for offline/local analysis rather than high-throughput streaming.
+- Model evaluation metrics depend on the local dataset split and are not hardcoded in this documentation.
+
